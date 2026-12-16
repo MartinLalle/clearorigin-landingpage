@@ -13,7 +13,7 @@ export const SITE_URL = (
 ).replace(/\/+$/, '');
 
 /** Conteneur Google Tag Manager de BFConsult (GA4 se configure dans GTM). */
-export const GTM_ID = 'GTM-K3DBKQVL';
+export const GTM_ID = 'GTM-P7BVGD38';
 
 /**
  * Charger GTM seulement sur le déploiement de production : ni en local,
