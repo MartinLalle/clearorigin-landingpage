@@ -93,7 +93,7 @@ export default async function Page({ params }: PageProps) {
 					__html: serializeJsonLd(buildLandingJsonLd(lang, content)),
 				}}
 			/>
-			<LandingPage blok={content} />
+			<LandingPage blok={content} lang={lang} />
 		</>
 	);
 }

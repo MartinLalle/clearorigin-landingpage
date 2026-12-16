@@ -58,6 +58,12 @@ Le bouton « Explorer la vue importateur » du CTA final mène à `/demo/` (`/en
 - Balise Google du conteneur `GTM-K3DBKQVL` (`src/components/analytics/GoogleTag.tsx`, snippet fourni par Google, en tête du `<head>`) : chargée seulement quand `VERCEL_ENV=production` (ou `ENABLE_ANALYTICS=true`), au build.
 - Consentement : Google Consent Mode v2. Tout est refusé par défaut ; le bandeau (`CookieConsent.tsx`) accorde `analytics_storage` si le visiteur accepte. Le choix est gardé dans `localStorage` et se modifie via « Cookies » dans le pied de page.
 
+## Réservation de démo (HubSpot Meetings)
+
+La section finale (`#cta`) affiche le calendrier de réservation HubSpot de BFConsult (`booking_url` du bloc `cta_final`, code d'intégration fourni par HubSpot) : `src/components/sections/BookingWidget.tsx`. Les boutons « Demander une démo » y mènent (`#cta`, `#booking`). Un lien ouvre le calendrier dans un nouvel onglet si l'intégration est bloquée.
+
+Conversion : à chaque réservation réussie, le calendrier envoie le message `meetingBookSucceeded` ; la page pousse alors dans le dataLayer `{ event: 'demo_booked', booking_tool: 'hubspot_meetings', page_language }` (aucune donnée personnelle). Côté GTM : un déclencheur « Événement personnalisé » `demo_booked`, une balise « Événement GA4 » du même nom, puis marquer l'événement comme événement clé dans GA4.
+
 ## Déploiement
 
 Vercel déploie `main` en production à chaque push, et chaque PR sur une URL de preview. Les pages sont générées au build : une modification du contenu est en ligne une fois le déploiement terminé.
