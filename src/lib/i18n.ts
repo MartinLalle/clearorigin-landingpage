@@ -74,3 +74,38 @@ export function pagePath(lang: LangCode, page: PageKey = 'home'): string {
 	const base = LANGS.find((l) => l.code === lang)?.path ?? '/';
 	return page === 'demo' ? `${base}demo/` : base;
 }
+
+/** Bandeau de consentement aux cookies de mesure d'audience. */
+export const CONSENT: Record<
+	LangCode,
+	{ title: string; body: string; accept: string; refuse: string; link: string }
+> = {
+	fr: {
+		title: 'Cookies de mesure d’audience',
+		body: 'Avec votre accord, nous utilisons Google Analytics pour savoir comment le site est consulté. Aucune publicité, aucune revente de données.',
+		accept: 'Accepter',
+		refuse: 'Refuser',
+		link: 'Cookies',
+	},
+	en: {
+		title: 'Audience measurement cookies',
+		body: 'With your consent, we use Google Analytics to understand how the site is used. No advertising, no data resale.',
+		accept: 'Accept',
+		refuse: 'Decline',
+		link: 'Cookies',
+	},
+	es: {
+		title: 'Cookies de medición de audiencia',
+		body: 'Con su consentimiento, usamos Google Analytics para saber cómo se consulta el sitio. Sin publicidad ni reventa de datos.',
+		accept: 'Aceptar',
+		refuse: 'Rechazar',
+		link: 'Cookies',
+	},
+	pt: {
+		title: 'Cookies de medição de audiência',
+		body: 'Com o seu consentimento, usamos o Google Analytics para saber como o site é consultado. Sem publicidade nem revenda de dados.',
+		accept: 'Aceitar',
+		refuse: 'Recusar',
+		link: 'Cookies',
+	},
+};

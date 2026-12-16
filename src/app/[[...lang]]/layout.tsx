@@ -5,7 +5,8 @@ import '@/styles/global.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ScrollReveal from '@/components/ScrollReveal';
-import { GoogleTagManager } from '@next/third-parties/google';
+import GoogleTag from '@/components/analytics/GoogleTag';
+import CookieConsent from '@/components/analytics/CookieConsent';
 import { GTM_ID, SITE_URL, analyticsEnabled } from '@/lib/site';
 import { parseLandingPath, resolveLang } from '@/lib/i18n';
 
@@ -48,15 +49,17 @@ export default async function RootLayout({
 	const segments = (await params).lang;
 	const lang = resolveLang(segments);
 	const page = parseLandingPath(segments)?.page ?? 'home';
+	const analytics = analyticsEnabled();
 
 	return (
 		<html lang={lang} className={instrumentSans.variable}>
-			{analyticsEnabled() && <GoogleTagManager gtmId={GTM_ID} />}
+			<head>{analytics && <GoogleTag id={GTM_ID} />}</head>
 			<body>
 				<SiteHeader lang={lang} page={page} />
 				<main>{children}</main>
-				<SiteFooter lang={lang} />
+				<SiteFooter lang={lang} showCookieSettings={analytics} />
 				<ScrollReveal />
+				{analytics && <CookieConsent lang={lang} />}
 			</body>
 		</html>
 	);

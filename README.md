@@ -81,7 +81,8 @@ Les screenshots de l'app vont dans `src/content/screenshots/` (versionné) ; le 
 - Chaque page de langue a sa canonique, ses hreflang, Open Graph et Twitter Card (image `public/og/clearorigin-og.jpg`, 1200×630).
 - JSON-LD (`src/lib/seo.ts`) : organisation, site, logiciel et FAQ, construits depuis le contenu de la page. Tester avec le [Rich Results Test](https://search.google.com/test/rich-results).
 - `/llms.txt` (`src/app/llms.txt/route.ts`) : résumé Markdown pour les assistants IA, généré depuis le contenu anglais.
-- Google Tag Manager `GTM-K3DBKQVL` : chargé seulement quand `VERCEL_ENV=production` (ou `ENABLE_ANALYTICS=true`). GA4 et le consentement aux cookies se configurent dans GTM.
+- Balise Google du conteneur `GTM-K3DBKQVL` (`src/components/analytics/GoogleTag.tsx`, snippet fourni par Google, en tête du `<head>`) : chargée seulement quand `VERCEL_ENV=production` (ou `ENABLE_ANALYTICS=true`).
+- Consentement : Google Consent Mode v2. Tout est refusé par défaut ; le bandeau (`CookieConsent.tsx`) accorde `analytics_storage` si le visiteur accepte. Le choix est gardé dans `localStorage` et se modifie via « Cookies » dans le pied de page.
 
 ## Déploiement
 
