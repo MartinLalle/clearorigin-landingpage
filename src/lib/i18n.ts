@@ -81,29 +81,29 @@ export const CONSENT: Record<
 	{ title: string; body: string; accept: string; refuse: string; link: string }
 > = {
 	fr: {
-		title: 'Cookies de mesure d’audience',
-		body: 'Avec votre accord, nous utilisons Google Analytics pour savoir comment le site est consulté. Aucune publicité, aucune revente de données.',
+		title: 'Cookies',
+		body: 'Nous utilisons des cookies pour mesurer l’audience du site et l’améliorer. Vous pouvez les accepter ou les refuser.',
 		accept: 'Accepter',
 		refuse: 'Refuser',
 		link: 'Cookies',
 	},
 	en: {
-		title: 'Audience measurement cookies',
-		body: 'With your consent, we use Google Analytics to understand how the site is used. No advertising, no data resale.',
+		title: 'Cookies',
+		body: 'We use cookies to measure the site’s audience and improve it. You can accept or decline them.',
 		accept: 'Accept',
 		refuse: 'Decline',
 		link: 'Cookies',
 	},
 	es: {
-		title: 'Cookies de medición de audiencia',
-		body: 'Con su consentimiento, usamos Google Analytics para saber cómo se consulta el sitio. Sin publicidad ni reventa de datos.',
+		title: 'Cookies',
+		body: 'Usamos cookies para medir la audiencia del sitio y mejorarlo. Puede aceptarlas o rechazarlas.',
 		accept: 'Aceptar',
 		refuse: 'Rechazar',
 		link: 'Cookies',
 	},
 	pt: {
-		title: 'Cookies de medição de audiência',
-		body: 'Com o seu consentimento, usamos o Google Analytics para saber como o site é consultado. Sem publicidade nem revenda de dados.',
+		title: 'Cookies',
+		body: 'Usamos cookies para medir a audiência do site e melhorá-lo. Pode aceitá-los ou recusá-los.',
 		accept: 'Aceitar',
 		refuse: 'Recusar',
 		link: 'Cookies',
