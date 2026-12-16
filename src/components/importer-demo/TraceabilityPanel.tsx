@@ -92,11 +92,22 @@ function curvedArc(
 	return { points, arrowAt: points[24], angle };
 }
 
-export default function TraceabilityPanel({ lang }: { lang: LangCode }) {
+export default function TraceabilityPanel({
+	lang,
+	requestedParcel,
+	onSelectedParcelChange,
+}: {
+	lang: LangCode;
+	/** Parcelle demandée depuis le tableau des producteurs : la carte la sélectionne et vient à l'écran. */
+	requestedParcel?: { id: string; nonce: number } | null;
+	/** Parcelle sélectionnée sur la carte (ou `null`) : le tableau met la même parcelle en évidence. */
+	onSelectedParcelChange?: (parcelId: string | null) => void;
+}) {
 	const strings = getDemoStrings(lang);
 	const { t, sim } = strings;
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const [legendOpen, setLegendOpen] = useState(true);
+	const panelRef = useRef<HTMLElement>(null);
 
 	const sections = useMemo<LegendSection[]>(() => {
 		const parcels: LegendItem[] = PARCELS.map((parcel, index) => {
@@ -385,6 +396,17 @@ export default function TraceabilityPanel({ lang }: { lang: LangCode }) {
 		if (next) setSelectedId(next.id);
 	};
 
+	useEffect(() => {
+		if (!requestedParcel) return;
+		setSelectedId(requestedParcel.id);
+		panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	}, [requestedParcel]);
+
+	const selectedParcelId = selectedParcelItem?.id ?? null;
+	useEffect(() => {
+		onSelectedParcelChange?.(selectedParcelId);
+	}, [selectedParcelId, onSelectedParcelChange]);
+
 	const legendList = (
 		<LegendList
 			sections={sections}
@@ -396,7 +418,7 @@ export default function TraceabilityPanel({ lang }: { lang: LangCode }) {
 	);
 
 	return (
-		<section className="demo-panel">
+		<section ref={panelRef} className="demo-panel demo-traceability">
 			<header className="demo-panel__head">
 				<h2 className="demo-h6">{t('publicLot.traceability')}</h2>
 				<p className="demo-muted demo-small">

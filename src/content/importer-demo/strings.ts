@@ -1,5 +1,5 @@
 import type { LangCode } from '@/lib/i18n';
-import type { CountryCode, VerifierStatus } from './types';
+import type { CountryCode } from './types';
 import { APP_STRINGS } from './app-strings';
 
 // Textes propres à la simulation (bandeau, statuts, pays) ; le reste vient de l'app (app-strings.ts).
@@ -11,10 +11,10 @@ const SIM: Record<
 		badge: string;
 		banner: string;
 		back: string;
-		restart: string;
 		cocoa: string;
 		countries: Record<CountryCode, string>;
-		status: Record<VerifierStatus, string>;
+		notInSim: string;
+		shareSimulated: string;
 	}
 > = {
 	fr: {
@@ -25,16 +25,11 @@ const SIM: Record<
 		banner:
 			"Voici ce que reçoit votre client importateur, sans créer de compte. Les données sont fictives : rien n'est enregistré.",
 		back: 'Retour au site',
-		restart: 'Recommencer la simulation',
 		cocoa: 'Cacao',
 		countries: { CI: "Côte d'Ivoire", GH: 'Ghana', BE: 'Belgique' },
-		status: {
-			valid: 'Valide',
-			permanent: 'Permanent',
-			missing: 'Non fourni',
-			expired: 'Expiré',
-			na: 'Non applicable',
-		},
+		notInSim: 'Non disponible dans la simulation.',
+		shareSimulated:
+			"Simulation : aucun e-mail n'est envoyé. Dans l'app, {{email}} recevrait le lien de ce lot.",
 	},
 	en: {
 		metaTitle: 'Importer view — simulation | ClearOrigin',
@@ -44,16 +39,11 @@ const SIM: Record<
 		banner:
 			'This is what your importer client receives — no account needed. The data is fictitious: nothing is saved.',
 		back: 'Back to the site',
-		restart: 'Restart the simulation',
 		cocoa: 'Cocoa',
 		countries: { CI: "Côte d'Ivoire", GH: 'Ghana', BE: 'Belgium' },
-		status: {
-			valid: 'Valid',
-			permanent: 'Permanent',
-			missing: 'Not provided',
-			expired: 'Expired',
-			na: 'Not applicable',
-		},
+		notInSim: 'Not available in the simulation.',
+		shareSimulated:
+			'Simulation: no email is sent. In the app, {{email}} would receive the link to this batch.',
 	},
 	es: {
 		metaTitle: 'Vista del importador — simulación | ClearOrigin',
@@ -63,16 +53,11 @@ const SIM: Record<
 		banner:
 			'Esto es lo que recibe su cliente importador, sin crear una cuenta. Los datos son ficticios: no se guarda nada.',
 		back: 'Volver al sitio',
-		restart: 'Reiniciar la simulación',
 		cocoa: 'Cacao',
 		countries: { CI: 'Costa de Marfil', GH: 'Ghana', BE: 'Bélgica' },
-		status: {
-			valid: 'Válido',
-			permanent: 'Permanente',
-			missing: 'No aportado',
-			expired: 'Caducado',
-			na: 'No aplicable',
-		},
+		notInSim: 'No disponible en la simulación.',
+		shareSimulated:
+			'Simulación: no se envía ningún correo. En la app, {{email}} recibiría el enlace de este lote.',
 	},
 	pt: {
 		metaTitle: 'Vista do importador — simulação | ClearOrigin',
@@ -82,16 +67,11 @@ const SIM: Record<
 		banner:
 			'Isto é o que o seu cliente importador recebe, sem criar conta. Os dados são fictícios: nada é guardado.',
 		back: 'Voltar ao site',
-		restart: 'Reiniciar a simulação',
 		cocoa: 'Cacau',
 		countries: { CI: 'Costa do Marfim', GH: 'Gana', BE: 'Bélgica' },
-		status: {
-			valid: 'Válido',
-			permanent: 'Permanente',
-			missing: 'Não fornecido',
-			expired: 'Expirado',
-			na: 'Não aplicável',
-		},
+		notInSim: 'Não disponível na simulação.',
+		shareSimulated:
+			'Simulação: nenhum e-mail é enviado. Na app, {{email}} receberia a ligação para este lote.',
 	},
 };
 

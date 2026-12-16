@@ -15,6 +15,7 @@ export const PARCELS: DemoParcel[] = [
 			[-6.5691, 5.8346],
 			[-6.5712, 5.8341],
 		],
+		commune: 'Soubré',
 		areaHectares: 7.07,
 		risk: 'low',
 		riskByCategory: [
@@ -88,6 +89,7 @@ export const PARCELS: DemoParcel[] = [
 			[-6.6281, 5.9094],
 			[-6.6302, 5.9091],
 		],
+		commune: 'Soubré',
 		areaHectares: 4.87,
 		risk: 'low',
 		riskByCategory: [
@@ -162,6 +164,7 @@ export const PARCELS: DemoParcel[] = [
 			[-6.4099, 6.9315],
 			[-6.4122, 6.9311],
 		],
+		commune: 'Gadouan',
 		areaHectares: 6.85,
 		risk: 'low',
 		riskByCategory: [
