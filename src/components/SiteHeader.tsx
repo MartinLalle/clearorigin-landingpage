@@ -18,6 +18,8 @@ export default function SiteHeader({
 	const homePath = pagePath(lang);
 	// Sur la simulation, le CTA ramène au formulaire de contact de la landing.
 	const ctaHref = page === 'home' ? '#cta' : `${homePath}#cta`;
+	// Les pages légales n'existent qu'en français : pas de sélecteur de langue.
+	const showLangSwitch = page === 'home' || page === 'demo';
 
 	return (
 		<header className="site-header">
@@ -31,19 +33,21 @@ export default function SiteHeader({
 					/>
 				</a>
 				<nav className="site-header__nav" aria-label="Language">
-					<ul className="lang-switch">
-						{LANGS.map((l) => (
-							<li key={l.code}>
-								<a
-									href={pagePath(l.code, page)}
-									hrefLang={l.code}
-									aria-current={l.code === lang ? 'page' : undefined}
-								>
-									{l.label}
-								</a>
-							</li>
-						))}
-					</ul>
+					{showLangSwitch && (
+						<ul className="lang-switch">
+							{LANGS.map((l) => (
+								<li key={l.code}>
+									<a
+										href={pagePath(l.code, page)}
+										hrefLang={l.code}
+										aria-current={l.code === lang ? 'page' : undefined}
+									>
+										{l.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					)}
 					<a href={ctaHref} className="btn btn--primary site-header__cta">
 						{chrome.cta}
 					</a>

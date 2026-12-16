@@ -5,6 +5,7 @@ export type DemoParcel = {
 	producerId: string;
 	/** Anneau extérieur du polygone, en [lng, lat] (GeoJSON). */
 	ring: [number, number][] | number[][];
+	commune: string;
 	areaHectares: number;
 	risk: Risk;
 	riskByCategory: { category: string; risk: Risk }[];
@@ -12,7 +13,11 @@ export type DemoParcel = {
 };
 
 export type VerifierStatus =
-	'valid' | 'permanent' | 'missing' | 'expired' | 'na';
+	| 'valid'
+	| 'permanent'
+	| 'missing'
+	| 'expired'
+	| 'na';
 
 export type DemoVerifier = {
 	label: string;
@@ -26,11 +31,20 @@ export type DemoPrinciple = {
 	verifiers: DemoVerifier[];
 };
 
+/** Lot du producteur dont provient la matière du lot partagé (dates au format jj/mm/aaaa). */
+export type DemoOriginLot = {
+	reference: string;
+	quantity: string;
+	productionStart: string;
+	productionEnd: string;
+};
+
 export type DemoProducer = {
 	id: string;
 	name: string;
 	country: CountryCode;
 	product: 'cocoa';
+	originLot: DemoOriginLot;
 	principles: DemoPrinciple[];
 };
 

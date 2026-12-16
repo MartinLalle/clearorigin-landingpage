@@ -1,5 +1,5 @@
 import './site-footer.css';
-import { CHROME, CONSENT, type LangCode } from '@/lib/i18n';
+import { CHROME, CONSENT, LEGAL_PATHS, type LangCode } from '@/lib/i18n';
 import CookieSettingsLink from '@/components/analytics/CookieSettingsLink';
 
 export default function SiteFooter({
@@ -27,6 +27,10 @@ export default function SiteFooter({
 				</p>
 				<p className="site-footer__legal">
 					© {currentYear} — {chrome.legal}
+					{' · '}
+					<a href={LEGAL_PATHS.legal} hrefLang="fr">
+						{chrome.legalLink}
+					</a>
 					{showCookieSettings && (
 						<>
 							{' · '}

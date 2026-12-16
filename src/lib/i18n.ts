@@ -9,31 +9,45 @@ export type LangCode = (typeof LANGS)[number]['code'];
 
 export const CHROME: Record<
 	LangCode,
-	{ cta: string; developedBy: string; legal: string }
+	{
+		cta: string;
+		developedBy: string;
+		legal: string;
+		legalLink: string;
+	}
 > = {
 	fr: {
 		cta: 'Demander une démo',
 		developedBy: 'Une solution par',
 		legal: 'Tous droits réservés',
+		legalLink: 'Mentions légales',
 	},
 	en: {
 		cta: 'Request a demo',
 		developedBy: 'A solution by',
 		legal: 'All rights reserved',
+		legalLink: 'Legal notice',
 	},
 	es: {
 		cta: 'Solicitar una demo',
 		developedBy: 'Una solución de',
 		legal: 'Todos los derechos reservados',
+		legalLink: 'Aviso legal',
 	},
 	pt: {
 		cta: 'Solicitar uma demo',
 		developedBy: 'Uma solução por',
 		legal: 'Todos os direitos reservados',
+		legalLink: 'Aviso legal',
 	},
 };
 
-export type PageKey = 'home' | 'demo';
+export type PageKey = 'home' | 'demo' | 'legal';
+
+/** Pages légales : en français seulement pour l'instant (brouillon à valider). */
+export const LEGAL_PATHS = {
+	legal: '/mentions-legales/',
+} as const;
 
 /** Le segment optionnel [[...lang]] : absent → fr, sinon en/es/pt (suivi éventuellement de `demo`). */
 export function resolveLang(segments?: string[]): LangCode {
@@ -56,6 +70,8 @@ export function parseLandingPath(
 	const isLang = (code?: string) =>
 		code === 'en' || code === 'es' || code === 'pt';
 	if (parts.length === 0) return { lang: 'fr', page: 'home' };
+	if (parts.length === 1 && parts[0] === 'mentions-legales')
+		return { lang: 'fr', page: 'legal' };
 	if (parts.length === 1 && parts[0] === 'demo')
 		return { lang: 'fr', page: 'demo' };
 	if (parts.length === 1 && isLang(parts[0]))
@@ -71,6 +87,7 @@ export function isKnownLangPath(segments?: string[]): boolean {
 
 /** Chemin public d'une page dans une langue : `/`, `/en/`, `/demo/`, `/en/demo/`… */
 export function pagePath(lang: LangCode, page: PageKey = 'home'): string {
+	if (page === 'legal') return LEGAL_PATHS.legal;
 	const base = LANGS.find((l) => l.code === lang)?.path ?? '/';
 	return page === 'demo' ? `${base}demo/` : base;
 }

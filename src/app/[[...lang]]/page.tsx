@@ -7,6 +7,7 @@ import { buildLandingJsonLd, serializeJsonLd } from '@/lib/seo';
 import { OG_IMAGE } from '@/lib/site';
 import ImporterDemo from '@/components/importer-demo/ImporterDemo';
 import { getSimMeta } from '@/content/importer-demo/strings';
+import LegalNotice from '@/components/legal/LegalNotice';
 
 type PageProps = { params: Promise<{ lang?: string[] }> };
 
@@ -31,6 +32,14 @@ export async function generateMetadata({
 			icons: { icon: '/images/logo_wout_title_forest.png' },
 			// Page de simulation : utile aux visiteurs, sans intérêt pour les moteurs.
 			robots: { index: false, follow: true },
+		};
+	}
+
+	if (parseLandingPath(segments)?.page === 'legal') {
+		return {
+			title: 'Mentions légales — ClearOrigin',
+			icons: { icon: '/images/logo_wout_title_forest.png' },
+			alternates: { canonical: pagePath('fr', 'legal') },
 		};
 	}
 
@@ -83,6 +92,7 @@ export default async function Page({ params }: PageProps) {
 	if (!route) notFound();
 	const { lang } = route;
 	if (route.page === 'demo') return <ImporterDemo lang={lang} />;
+	if (route.page === 'legal') return <LegalNotice />;
 	const content = getLandingContent(lang);
 
 	return (

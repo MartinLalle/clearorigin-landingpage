@@ -46,3 +46,13 @@
 .site-footer__cookies:hover {
 	color: var(--on-dark-muted);
 }
+
+.site-footer__legal a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.site-footer__legal a:hover {
+	color: rgba(255, 255, 255, 0.85);
+}

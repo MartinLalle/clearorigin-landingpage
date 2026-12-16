@@ -12,7 +12,8 @@ export const LOT = {
 	exporter: 'Tema Bay Cocoa Exporters',
 	reference: 'LOT-2026-014',
 	quantity: '350 kg',
-	price: '2 450 EUR',
+	price: '2450 EUR',
+	arrivalCountry: 'BE' as const,
 };
 
 const PRINCIPLES_AYA: DemoPrinciple[] = [
@@ -187,6 +188,12 @@ export const PRODUCERS: DemoProducer[] = [
 		name: 'Aya Kouamé',
 		country: 'CI',
 		product: 'cocoa',
+		originLot: {
+			reference: 'AK-2026-011',
+			quantity: '200 kg',
+			productionStart: '01/10/2026',
+			productionEnd: '15/11/2026',
+		},
 		principles: PRINCIPLES_AYA,
 	},
 	{
@@ -194,6 +201,12 @@ export const PRODUCERS: DemoProducer[] = [
 		name: "Yao N'Dri",
 		country: 'CI',
 		product: 'cocoa',
+		originLot: {
+			reference: 'YN-2026-004',
+			quantity: '150 kg',
+			productionStart: '10/10/2026',
+			productionEnd: '20/11/2026',
+		},
 		principles: PRINCIPLES_YAO,
 	},
 ];
