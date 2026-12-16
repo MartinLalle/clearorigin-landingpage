@@ -48,7 +48,7 @@ export default function PrivacyPolicy() {
 					</li>
 					<li>
 						<strong>Durée de conservation :</strong> 3 ans après le dernier
-						contact, sauf relation contractuelle en cours .
+						contact, sauf relation contractuelle en cours.
 					</li>
 				</ul>
 				<p>
@@ -160,7 +160,7 @@ export default function PrivacyPolicy() {
 					</li>
 					<li>
 						<strong>Pepps SRL</strong> : développement et maintenance technique
-						du site .
+						du site.
 					</li>
 				</ul>
 
@@ -195,8 +195,7 @@ export default function PrivacyPolicy() {
 					protection des données : rue de la Presse 35, 1000 Bruxelles,{' '}
 					<a href="https://www.autoriteprotectiondonnees.be">
 						www.autoriteprotectiondonnees.be
-					</a>
-					.
+					</a>.
 				</p>
 
 				<h2>7. Sécurité</h2>
