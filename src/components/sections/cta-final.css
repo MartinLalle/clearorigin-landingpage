@@ -122,3 +122,57 @@
 		text-align: left;
 	}
 }
+
+/* Calendrier de réservation HubSpot */
+.booking {
+	align-self: start;
+	scroll-margin-top: 96px;
+}
+
+.booking__embed {
+	min-height: 640px;
+	background: var(--surface);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	box-shadow:
+		0 0 0 6px rgba(255, 255, 255, 0.04),
+		0 40px 80px -30px rgba(0, 0, 0, 0.65);
+}
+
+.booking__embed iframe {
+	display: block;
+	width: 100%;
+	border: 0;
+}
+
+.booking__fallback {
+	margin-top: 14px;
+	text-align: right;
+	font-size: 0.9rem;
+}
+
+.booking__fallback a {
+	color: var(--on-dark-muted);
+}
+
+.booking__fallback a:hover {
+	color: var(--on-dark);
+}
+
+@media (max-width: 900px) {
+	.booking__fallback {
+		text-align: left;
+	}
+}
+
+/* En attendant l'iframe HubSpot (ou si elle est bloquée) */
+.booking__embed:not(:has(iframe)) {
+	display: grid;
+	place-items: center;
+}
+
+.booking__embed:not(:has(iframe))::before {
+	content: attr(data-loading);
+	color: var(--ink-muted);
+	font-size: 0.95rem;
+}

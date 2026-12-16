@@ -2,6 +2,7 @@ import type { Blok, ImageAsset } from '@/lib/types';
 import { imgDims, imgSrc, imgSrcSet } from '@/lib/image';
 import CanopyMotif from '@/components/CanopyMotif';
 import ArrowIcon from '@/components/ArrowIcon';
+import BookingWidget from '@/components/sections/BookingWidget';
 import './cta-final.css';
 
 type CtaFinalBlok = Blok<{
@@ -16,9 +17,18 @@ type CtaFinalBlok = Blok<{
 	image?: ImageAsset;
 	image_caption?: string;
 	note?: string;
+	booking_url?: string;
+	booking_fallback_label?: string;
+	booking_loading_label?: string;
 }>;
 
-export default function CtaFinal({ blok }: { blok: CtaFinalBlok }) {
+export default function CtaFinal({
+	blok,
+	lang = 'fr',
+}: {
+	blok: CtaFinalBlok;
+	lang?: string;
+}) {
 	const bullets = (blok.bullets || '')
 		.split('\n')
 		.map((line) => line.trim())
@@ -64,22 +74,31 @@ export default function CtaFinal({ blok }: { blok: CtaFinalBlok }) {
 					</div>
 					{blok.note && <p className="meta cta-final__note">{blok.note}</p>}
 				</div>
-				{blok.image?.filename && (
-					<figure className="cta-final__proof reveal">
-						<div className="cta-final__frame">
-							<img
-								src={imgSrc(blok.image, 1000)}
-								srcSet={imgSrcSet(blok.image, [640, 1000, 1440])}
-								sizes="(max-width: 900px) 100vw, 520px"
-								{...imgDims(blok.image)}
-								alt={blok.image.alt || ''}
-								loading="lazy"
-							/>
-						</div>
-						{blok.image_caption && (
-							<figcaption className="meta">{blok.image_caption}</figcaption>
-						)}
-					</figure>
+				{blok.booking_url ? (
+					<BookingWidget
+						url={blok.booking_url}
+						lang={lang}
+						fallbackLabel={blok.booking_fallback_label || blok.booking_url}
+						loadingLabel={blok.booking_loading_label}
+					/>
+				) : (
+					blok.image?.filename && (
+						<figure className="cta-final__proof reveal">
+							<div className="cta-final__frame">
+								<img
+									src={imgSrc(blok.image, 1000)}
+									srcSet={imgSrcSet(blok.image, [640, 1000, 1440])}
+									sizes="(max-width: 900px) 100vw, 520px"
+									{...imgDims(blok.image)}
+									alt={blok.image.alt || ''}
+									loading="lazy"
+								/>
+							</div>
+							{blok.image_caption && (
+								<figcaption className="meta">{blok.image_caption}</figcaption>
+							)}
+						</figure>
+					)
 				)}
 			</div>
 		</section>
