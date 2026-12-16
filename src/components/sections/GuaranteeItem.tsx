@@ -1,4 +1,3 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
 import type { Blok } from '@/lib/types';
 import './guarantee-item.css';
 
@@ -6,7 +5,7 @@ type GuaranteeItemBlok = Blok<{ title?: string; text?: string }>;
 
 export default function GuaranteeItem({ blok }: { blok: GuaranteeItemBlok }) {
 	return (
-		<article className="guarantee reveal" {...storyblokEditable(blok)}>
+		<article className="guarantee reveal">
 			<svg
 				className="guarantee__icon"
 				viewBox="0 0 24 24"

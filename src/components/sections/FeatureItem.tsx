@@ -1,22 +1,21 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
-import type { Blok, SbAsset } from '@/lib/types';
-import { sbDims, sbSrc } from '@/lib/sb-image';
+import type { Blok, ImageAsset } from '@/lib/types';
+import { imgDims, imgSrc } from '@/lib/image';
 import './feature-item.css';
 
 type FeatureItemBlok = Blok<{
 	tag?: string;
 	title?: string;
 	text?: string;
-	image?: SbAsset;
+	image?: ImageAsset;
 	image_alt?: string;
 }>;
 
 export default function FeatureItem({ blok }: { blok: FeatureItemBlok }) {
-	const dims = blok.image?.filename ? sbDims(blok.image) : undefined;
+	const dims = blok.image?.filename ? imgDims(blok.image) : undefined;
 	const isPortrait = !!dims && dims.height > dims.width;
 
 	return (
-		<article className="card feature reveal" {...storyblokEditable(blok)}>
+		<article className="card feature reveal">
 			{blok.image?.filename && (
 				<div
 					className={
@@ -26,7 +25,7 @@ export default function FeatureItem({ blok }: { blok: FeatureItemBlok }) {
 					}
 				>
 					<img
-						src={sbSrc(blok.image, isPortrait ? 390 : 800)}
+						src={imgSrc(blok.image, isPortrait ? 390 : 800)}
 						{...dims}
 						alt={blok.image.alt || blok.image_alt || ''}
 						loading="lazy"

@@ -1,11 +1,12 @@
-import type { SbBlokData } from '@storyblok/react/rsc';
-
-export interface SbAsset {
+export interface ImageAsset {
 	filename?: string;
 	alt?: string;
-	/** Renseignées pour les images locales (import statique). */
 	width?: number;
 	height?: number;
 }
 
-export type Blok<T = Record<string, unknown>> = SbBlokData & T;
+/** Un bloc du contenu : `component` choisit le composant, `_uid` sert de clé. */
+export type Blok<T = Record<string, unknown>> = {
+	_uid: string;
+	component: string;
+} & T;

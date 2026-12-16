@@ -1,4 +1,3 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
 import type { Blok } from '@/lib/types';
 import './benefit-item.css';
 
@@ -21,7 +20,7 @@ export default function BenefitItem({ blok }: { blok: BenefitItemBlok }) {
 	const iconPath = ICONS[blok.icon ?? ''] || ICONS['map-pin'];
 
 	return (
-		<article className="card benefit reveal" {...storyblokEditable(blok)}>
+		<article className="card benefit reveal">
 			<span className="benefit__icon" aria-hidden="true">
 				<svg
 					viewBox="0 0 24 24"

@@ -1,7 +1,4 @@
-import {
-	StoryblokServerComponent,
-	storyblokEditable,
-} from '@storyblok/react/rsc';
+import BlokRenderer from '@/components/sections/BlokRenderer';
 import type { Blok } from '@/lib/types';
 import './offer.css';
 
@@ -16,7 +13,7 @@ type OfferBlok = Blok<{
 
 export default function Offer({ blok }: { blok: OfferBlok }) {
 	return (
-		<section className="section" id="offer" {...storyblokEditable(blok)}>
+		<section className="section" id="offer">
 			<div className="container offer__inner">
 				<div>
 					{blok.eyebrow && <p className="eyebrow">{blok.eyebrow}</p>}
@@ -24,7 +21,7 @@ export default function Offer({ blok }: { blok: OfferBlok }) {
 					{blok.intro && <p className="section-intro">{blok.intro}</p>}
 					<ul className="offer__list">
 						{blok.items?.map((item) => (
-							<StoryblokServerComponent blok={item} key={item._uid} />
+							<BlokRenderer blok={item} key={item._uid} />
 						))}
 					</ul>
 				</div>

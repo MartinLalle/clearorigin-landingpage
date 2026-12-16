@@ -1,6 +1,5 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
-import type { Blok, SbAsset } from '@/lib/types';
-import { sbDims, sbSrc, sbSrcSet } from '@/lib/sb-image';
+import type { Blok, ImageAsset } from '@/lib/types';
+import { imgDims, imgSrc, imgSrcSet } from '@/lib/image';
 import CanopyMotif from '@/components/CanopyMotif';
 import ArrowIcon from '@/components/ArrowIcon';
 import './cta-final.css';
@@ -14,7 +13,7 @@ type CtaFinalBlok = Blok<{
 	cta_link?: string;
 	secondary_label?: string;
 	secondary_link?: string;
-	image?: SbAsset;
+	image?: ImageAsset;
 	image_caption?: string;
 	note?: string;
 }>;
@@ -26,11 +25,7 @@ export default function CtaFinal({ blok }: { blok: CtaFinalBlok }) {
 		.filter(Boolean);
 
 	return (
-		<section
-			className="section section--canopy cta-final"
-			id="cta"
-			{...storyblokEditable(blok)}
-		>
+		<section className="section section--canopy cta-final" id="cta">
 			<CanopyMotif className="cta-final__motif" trace={false} />
 			<div className="container cta-final__inner">
 				<div className="cta-final__copy">
@@ -73,10 +68,10 @@ export default function CtaFinal({ blok }: { blok: CtaFinalBlok }) {
 					<figure className="cta-final__proof reveal">
 						<div className="cta-final__frame">
 							<img
-								src={sbSrc(blok.image, 1000)}
-								srcSet={sbSrcSet(blok.image, [640, 1000, 1440])}
+								src={imgSrc(blok.image, 1000)}
+								srcSet={imgSrcSet(blok.image, [640, 1000, 1440])}
 								sizes="(max-width: 900px) 100vw, 520px"
-								{...sbDims(blok.image)}
+								{...imgDims(blok.image)}
 								alt={blok.image.alt || ''}
 								loading="lazy"
 							/>
