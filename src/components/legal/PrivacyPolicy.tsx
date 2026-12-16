@@ -1,14 +1,13 @@
-import { DraftNotice, PUBLISHER, ToConfirm } from './Publisher';
+import { PUBLISHER } from './Publisher';
 import './legal.css';
 
 export default function PrivacyPolicy() {
 	return (
 		<section className="legal-page">
 			<div className="container legal-page__inner">
-				<DraftNotice />
 				<h1>Politique de confidentialité</h1>
 				<p className="legal-page__updated">
-					Dernière mise à jour : <ToConfirm>[date de publication]</ToConfirm>
+					Dernière mise à jour : 16 décembre 2026
 				</p>
 
 				<p>
@@ -24,10 +23,7 @@ export default function PrivacyPolicy() {
 				</p>
 				<p>
 					Pour toute question sur vos données ou pour exercer vos droits :{' '}
-					<ToConfirm>
-						<a href={`mailto:${PUBLISHER.email}`}>{PUBLISHER.email}</a>
-					</ToConfirm>
-					.
+					<a href={`mailto:${PUBLISHER.email}`}>{PUBLISHER.email}</a>.
 				</p>
 
 				<h2>2. Données traitées et finalités</h2>
@@ -36,9 +32,8 @@ export default function PrivacyPolicy() {
 				<p>
 					Lorsque vous réservez une démonstration via le calendrier du site,
 					nous recevons les informations que vous saisissez (nom, prénom,
-					adresse e-mail, entreprise,{' '}
-					<ToConfirm>secteur et autres champs du formulaire</ToConfirm>) ainsi
-					que le créneau choisi.
+					adresse e-mail, entreprise, secteur et autres champs du formulaire)
+					ainsi que le créneau choisi.
 				</p>
 				<ul>
 					<li>
@@ -52,12 +47,8 @@ export default function PrivacyPolicy() {
 						notre intérêt légitime à présenter nos services (article 6.1.f).
 					</li>
 					<li>
-						<strong>Durée de conservation :</strong>{' '}
-						<ToConfirm>
-							3 ans après le dernier contact, sauf relation contractuelle en
-							cours
-						</ToConfirm>
-						.
+						<strong>Durée de conservation :</strong> 3 ans après le dernier
+						contact, sauf relation contractuelle en cours .
 					</li>
 				</ul>
 				<p>
@@ -79,8 +70,8 @@ export default function PrivacyPolicy() {
 						en bas de page.
 					</li>
 					<li>
-						<strong>Durée de conservation :</strong>{' '}
-						<ToConfirm>14 mois</ToConfirm> pour les statistiques.
+						<strong>Durée de conservation :</strong> 14 mois pour les
+						statistiques.
 					</li>
 				</ul>
 				<p>
@@ -127,17 +118,13 @@ export default function PrivacyPolicy() {
 							<td>2 ans maximum</td>
 						</tr>
 						<tr>
-							<td>
-								<ToConfirm>__hstc, hubspotutk, __hssc, __hssrc</ToConfirm>
-							</td>
+							<td>__hstc, hubspotutk, __hssc, __hssrc</td>
 							<td>HubSpot</td>
 							<td>
 								Fonctionnement du calendrier de réservation et suivi de la
 								provenance des contacts
 							</td>
-							<td>
-								<ToConfirm>de la session à 6 mois</ToConfirm>
-							</td>
+							<td>de la session à 6 mois</td>
 						</tr>
 					</tbody>
 				</table>
@@ -172,11 +159,8 @@ export default function PrivacyPolicy() {
 						<strong>Esri</strong> : fonds de carte de la simulation.
 					</li>
 					<li>
-						<ToConfirm>
-							<strong>Pepps SRL</strong> : développement et maintenance
-							technique du site
-						</ToConfirm>
-						.
+						<strong>Pepps SRL</strong> : développement et maintenance technique
+						du site .
 					</li>
 				</ul>
 
@@ -203,10 +187,8 @@ export default function PrivacyPolicy() {
 				</ul>
 				<p>
 					Écrivez-nous à{' '}
-					<ToConfirm>
-						<a href={`mailto:${PUBLISHER.email}`}>{PUBLISHER.email}</a>
-					</ToConfirm>
-					. Nous répondons dans un délai d’un mois.
+					<a href={`mailto:${PUBLISHER.email}`}>{PUBLISHER.email}</a>. Nous
+					répondons dans un délai d’un mois.
 				</p>
 				<p>
 					Vous pouvez aussi introduire une réclamation auprès de l’Autorité de

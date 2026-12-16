@@ -45,8 +45,6 @@ export async function generateMetadata({
 					: 'Mentions légales — ClearOrigin',
 			icons: { icon: '/images/logo_wout_title_forest.png' },
 			alternates: { canonical: pagePath('fr', legalPage) },
-			// Projet en attente de validation BFConsult : pas d'indexation.
-			robots: { index: false, follow: true },
 		};
 	}
 

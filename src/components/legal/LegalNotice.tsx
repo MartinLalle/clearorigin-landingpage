@@ -1,4 +1,4 @@
-import { DraftNotice, PUBLISHER, ToConfirm } from './Publisher';
+import { PUBLISHER } from './Publisher';
 import { LEGAL_PATHS } from '@/lib/i18n';
 import './legal.css';
 
@@ -6,10 +6,9 @@ export default function LegalNotice() {
 	return (
 		<section className="legal-page">
 			<div className="container legal-page__inner">
-				<DraftNotice />
 				<h1>Mentions légales</h1>
 				<p className="legal-page__updated">
-					Dernière mise à jour : <ToConfirm>[date de publication]</ToConfirm>
+					Dernière mise à jour : 16 décembre 2026
 				</p>
 
 				<h2>Éditeur du site</h2>
@@ -21,12 +20,6 @@ export default function LegalNotice() {
 					Numéro d’entreprise / TVA : {PUBLISHER.vat}
 					<br />
 					E-mail : <a href={`mailto:${PUBLISHER.email}`}>{PUBLISHER.email}</a>
-					<br />
-					Téléphone : <ToConfirm>[numéro de téléphone]</ToConfirm>
-				</p>
-				<p>
-					Responsable de la publication :{' '}
-					<ToConfirm>[nom et fonction]</ToConfirm>
 				</p>
 
 				<h2>Hébergement</h2>
@@ -38,16 +31,13 @@ export default function LegalNotice() {
 				</p>
 
 				<h2>Conception et développement</h2>
-				<p>
-					<ToConfirm>Pepps SRL, Belgique</ToConfirm>
-				</p>
+				<p>Pepps SRL, Belgique</p>
 
 				<h2>Propriété intellectuelle</h2>
 				<p>
 					Les textes, visuels, captures d’écran, logos et la marque ClearOrigin
-					présents sur ce site sont la propriété de{' '}
-					<ToConfirm>{PUBLISHER.name}</ToConfirm> ou de leurs auteurs
-					respectifs. Toute reproduction sans autorisation préalable est
+					présents sur ce site sont la propriété de {PUBLISHER.name} ou de leurs
+					auteurs respectifs. Toute reproduction sans autorisation préalable est
 					interdite.
 				</p>
 				<p>
@@ -73,7 +63,7 @@ export default function LegalNotice() {
 				<h2>Droit applicable</h2>
 				<p>
 					Le présent site est soumis au droit belge. Tout litige relève des
-					tribunaux de <ToConfirm>Liège</ToConfirm>.
+					tribunaux de Liège.
 				</p>
 			</div>
 		</section>
