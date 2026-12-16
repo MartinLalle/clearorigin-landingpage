@@ -1,9 +1,8 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
-import type { Blok, SbAsset } from '@/lib/types';
-import { sbDims, sbSrc } from '@/lib/sb-image';
+import type { Blok, ImageAsset } from '@/lib/types';
+import { imgDims, imgSrc } from '@/lib/image';
 import './step-item.css';
 
-type StepItemBlok = Blok<{ title?: string; text?: string; image?: SbAsset }>;
+type StepItemBlok = Blok<{ title?: string; text?: string; image?: ImageAsset }>;
 
 export default function StepItem({
 	blok,
@@ -13,12 +12,12 @@ export default function StepItem({
 	index?: number;
 }) {
 	const number = String(index + 1).padStart(2, '0');
-	const dims = blok.image?.filename ? sbDims(blok.image) : undefined;
+	const dims = blok.image?.filename ? imgDims(blok.image) : undefined;
 	const isPortrait = !!dims && dims.height > dims.width;
 	const width = isPortrait ? 390 : dims ? Math.min(1000, dims.width) : 680;
 
 	return (
-		<li className="step reveal" {...storyblokEditable(blok)}>
+		<li className="step reveal">
 			<span className="step__marker" aria-hidden="true">
 				{number}
 			</span>
@@ -33,7 +32,7 @@ export default function StepItem({
 					}
 				>
 					<img
-						src={sbSrc(blok.image, width)}
+						src={imgSrc(blok.image, width)}
 						{...dims}
 						alt={blok.image.alt || ''}
 						loading="lazy"

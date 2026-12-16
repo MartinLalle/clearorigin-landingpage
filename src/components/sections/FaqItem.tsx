@@ -1,4 +1,3 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
 import type { Blok } from '@/lib/types';
 import './faq-item.css';
 
@@ -6,7 +5,7 @@ type FaqItemBlok = Blok<{ question?: string; answer?: string }>;
 
 export default function FaqItem({ blok }: { blok: FaqItemBlok }) {
 	return (
-		<details className="faq-item" {...storyblokEditable(blok)}>
+		<details className="faq-item">
 			<summary className="faq-item__question">
 				{blok.question}
 				<svg

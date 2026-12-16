@@ -1,4 +1,4 @@
-import { getLandingStory } from '@/lib/getLandingStory';
+import { getLandingContent } from '@/lib/content';
 import { extractFaq } from '@/lib/seo';
 import { LANGS } from '@/lib/i18n';
 import { ORGANIZATION, SITE_URL } from '@/lib/site';
@@ -13,13 +13,12 @@ const LANGUAGE_NAMES = {
 	pt: 'Portuguese',
 } as const;
 
-export async function GET() {
-	const story = await getLandingStory('en');
-	const content = story.content as {
-		seo_title?: string;
-		seo_description?: string;
-	};
-	const faq = extractFaq(story.content);
+// Contenu du repo : généré au build.
+export const dynamic = 'force-static';
+
+export function GET() {
+	const content = getLandingContent('en');
+	const faq = extractFaq(content);
 
 	const lines = [
 		'# ClearOrigin',

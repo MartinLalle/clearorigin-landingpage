@@ -1,23 +1,12 @@
 import type { Metadata } from 'next';
-import { StoryblokStory } from '@storyblok/react/rsc';
-import { getLandingStory } from '@/lib/getLandingStory';
+import { getLandingContent } from '@/lib/content';
+import LandingPage from '@/components/sections/LandingPage';
 import { notFound } from 'next/navigation';
 import { LANGS, pagePath, parseLandingPath, resolveLang } from '@/lib/i18n';
 import { buildLandingJsonLd, serializeJsonLd } from '@/lib/seo';
 import { OG_IMAGE } from '@/lib/site';
 import ImporterDemo from '@/components/importer-demo/ImporterDemo';
 import { getSimMeta } from '@/content/importer-demo/strings';
-
-// Rendu à chaque requête, sans aucune couche de cache.
-//
-// L'ISR a été retiré : l'entrée prérendue de `/` se bloquait en production —
-// elle cessait d'être régénérée alors que `/en/`, `/es/` et `/pt/` tournaient
-// normalement et que la donnée fraîche était bien disponible côté serveur.
-// Aucune purge (revalidateTag / revalidatePath) ne la débloquait.
-//
-// Ici, chaque requête relit Storyblok : une publication est visible au
-// rechargement suivant, et il n'existe plus rien qui puisse rester coincé.
-export const dynamic = 'force-dynamic';
 
 type PageProps = { params: Promise<{ lang?: string[] }> };
 
@@ -45,8 +34,7 @@ export async function generateMetadata({
 		};
 	}
 
-	const story = await getLandingStory(lang);
-	const content = story.content;
+	const content = getLandingContent(lang);
 	const fallbackTitle =
 		lang === 'fr'
 			? 'ClearOrigin — Traçabilité & conformité EUDR'
@@ -95,17 +83,17 @@ export default async function Page({ params }: PageProps) {
 	if (!route) notFound();
 	const { lang } = route;
 	if (route.page === 'demo') return <ImporterDemo lang={lang} />;
-	const story = await getLandingStory(lang);
+	const content = getLandingContent(lang);
 
 	return (
 		<>
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
-					__html: serializeJsonLd(buildLandingJsonLd(lang, story.content)),
+					__html: serializeJsonLd(buildLandingJsonLd(lang, content)),
 				}}
 			/>
-			<StoryblokStory story={story} />
+			<LandingPage blok={content} />
 		</>
 	);
 }

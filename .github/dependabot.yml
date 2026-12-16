@@ -1,42 +1,17 @@
+# Mises à jour des dépendances : une seule PR par mois, qui regroupe tout.
+# @types/node suit la version de Node de l'hébergeur (22) : pas de version majeure.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: "04:00"
-    open-pull-requests-limit: 10
+      interval: monthly
+      time: '04:00'
+    open-pull-requests-limit: 1
     groups:
-      framework:
+      dependencies:
         patterns:
-          - "@angular/*"
-          - "@angular-devkit/*"
-          - "@astrojs/*"
-          - "astro"
-          - "next"
-          - "@next/*"
-          - "eslint-config-next"
-          - "nuxt"
-          - "@nuxt/*"
-          - "@nuxtjs/*"
-          - "svelte"
-          - "@sveltejs/*"
-          - "vue"
-          - "@vue/*"
-          - "@vitejs/*"
-          - "react"
-          - "react-dom"
-          - "@types/react"
-          - "@types/react-dom"
-      dev-dependencies:
-        dependency-type: development
-        exclude-patterns:
-          - "@storyblok/*"
-      production-minor-patch:
-        dependency-type: production
-        update-types:
-          - minor
-          - patch
-        exclude-patterns:
-          - "@storyblok/*"
+          - '*'
+    ignore:
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']

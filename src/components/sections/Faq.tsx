@@ -1,7 +1,4 @@
-import {
-	StoryblokServerComponent,
-	storyblokEditable,
-} from '@storyblok/react/rsc';
+import BlokRenderer from '@/components/sections/BlokRenderer';
 import type { Blok } from '@/lib/types';
 import './faq.css';
 
@@ -14,7 +11,7 @@ type FaqBlok = Blok<{
 
 export default function Faq({ blok }: { blok: FaqBlok }) {
 	return (
-		<section className="section" id="faq" {...storyblokEditable(blok)}>
+		<section className="section" id="faq">
 			<div className="container faq__inner">
 				<div className="faq__head">
 					{blok.eyebrow && <p className="eyebrow">{blok.eyebrow}</p>}
@@ -23,7 +20,7 @@ export default function Faq({ blok }: { blok: FaqBlok }) {
 				</div>
 				<div className="faq__list">
 					{blok.items?.map((item) => (
-						<StoryblokServerComponent blok={item} key={item._uid} />
+						<BlokRenderer blok={item} key={item._uid} />
 					))}
 				</div>
 			</div>

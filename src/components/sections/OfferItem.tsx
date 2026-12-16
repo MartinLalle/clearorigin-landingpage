@@ -1,4 +1,3 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
 import type { Blok } from '@/lib/types';
 import './offer-item.css';
 
@@ -6,7 +5,7 @@ type OfferItemBlok = Blok<{ title?: string; text?: string }>;
 
 export default function OfferItem({ blok }: { blok: OfferItemBlok }) {
 	return (
-		<li className="offer-item reveal" {...storyblokEditable(blok)}>
+		<li className="offer-item reveal">
 			<svg
 				className="offer-item__check"
 				viewBox="0 0 24 24"

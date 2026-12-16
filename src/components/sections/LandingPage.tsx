@@ -1,7 +1,4 @@
-import {
-	StoryblokServerComponent,
-	storyblokEditable,
-} from '@storyblok/react/rsc';
+import BlokRenderer from '@/components/sections/BlokRenderer';
 import type { Blok } from '@/lib/types';
 
 export default function LandingPage({
@@ -10,9 +7,9 @@ export default function LandingPage({
 	blok: Blok<{ body?: Blok[] }>;
 }) {
 	return (
-		<div {...storyblokEditable(blok)}>
+		<div>
 			{blok.body?.map((nestedBlok) => (
-				<StoryblokServerComponent blok={nestedBlok} key={nestedBlok._uid} />
+				<BlokRenderer blok={nestedBlok} key={nestedBlok._uid} />
 			))}
 		</div>
 	);

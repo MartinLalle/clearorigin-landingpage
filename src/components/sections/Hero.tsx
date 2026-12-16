@@ -1,6 +1,5 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
-import type { Blok, SbAsset } from '@/lib/types';
-import { sbDims, sbSrc, sbSrcSet } from '@/lib/sb-image';
+import type { Blok, ImageAsset } from '@/lib/types';
+import { imgDims, imgSrc, imgSrcSet } from '@/lib/image';
 import CanopyMotif from '@/components/CanopyMotif';
 import ArrowIcon from '@/components/ArrowIcon';
 import './hero.css';
@@ -13,14 +12,14 @@ type HeroBlok = Blok<{
 	cta_link?: string;
 	cta_secondary_label?: string;
 	cta_secondary_link?: string;
-	image?: SbAsset;
+	image?: ImageAsset;
 	image_alt?: string;
 	image_caption?: string;
 }>;
 
 export default function Hero({ blok }: { blok: HeroBlok }) {
 	return (
-		<section className="section--canopy hero" {...storyblokEditable(blok)}>
+		<section className="section--canopy hero">
 			<CanopyMotif className="hero__motif" />
 
 			<div className="container hero__inner">
@@ -56,10 +55,10 @@ export default function Hero({ blok }: { blok: HeroBlok }) {
 								<span className="hero__frame-url" />
 							</div>
 							<img
-								src={sbSrc(blok.image, 1104)}
-								srcSet={sbSrcSet(blok.image, [640, 1104, 1600])}
+								src={imgSrc(blok.image, 1104)}
+								srcSet={imgSrcSet(blok.image, [640, 1104, 1600])}
 								sizes="(max-width: 900px) 100vw, 600px"
-								{...sbDims(blok.image)}
+								{...imgDims(blok.image)}
 								alt={blok.image.alt || blok.image_alt || ''}
 								loading="eager"
 								fetchPriority="high"
