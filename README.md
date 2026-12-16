@@ -49,9 +49,9 @@ Le bouton « Explorer la vue importateur » du CTA final mène à `/demo/` (`/en
 
 ## Référencement (SEO / GEO) et mesure d'audience
 
-- Domaine de production : `https://clearorigin.be` (`src/lib/site.ts`, modifiable par la variable `SITE_URL`). Toutes les URLs absolues en dérivent.
+- Domaine de production : `https://www.clearorigin.be` (`src/lib/site.ts`, modifiable par la variable `SITE_URL`). Toutes les URLs absolues en dérivent.
 - `/robots.txt` (`src/app/robots.ts`) : tout est ouvert aux robots, IA comprises.
-- `/sitemap.xml` (`src/app/sitemap.ts`) : les 4 pages de langue avec leurs hreflang. `/demo/` n'y est pas (noindex). C'est l'URL à soumettre dans Google Search Console.
+- `/sitemap.xml` (`src/app/sitemap.ts`) : les 4 pages de langue avec leurs hreflang. `/demo/` n'y est pas (noindex). C'est l'URL à soumettre dans Google Search Console (`https://www.clearorigin.be/sitemap.xml`).
 - Chaque page de langue a sa canonique, ses hreflang, Open Graph et Twitter Card (image `public/og/clearorigin-og.jpg`, 1200×630).
 - JSON-LD (`src/lib/seo.ts`) : organisation, site, logiciel et FAQ, construits depuis le contenu de la page. Tester avec le [Rich Results Test](https://search.google.com/test/rich-results).
 - `/llms.txt` (`src/app/llms.txt/route.ts`) : résumé Markdown pour les assistants IA, généré depuis le contenu anglais.
@@ -62,7 +62,7 @@ Le bouton « Explorer la vue importateur » du CTA final mène à `/demo/` (`/en
 
 Vercel déploie `main` en production à chaque push, et chaque PR sur une URL de preview. Les pages sont générées au build : une modification du contenu est en ligne une fois le déploiement terminé.
 
-Les variables d'environnement sont toutes optionnelles : `SITE_URL` (domaine, `https://clearorigin.be` par défaut) et `ENABLE_ANALYTICS=true` (balise Google hors production Vercel). Elles sont lues au build.
+Les variables d'environnement sont toutes optionnelles : `SITE_URL` (domaine, `https://www.clearorigin.be` par défaut) et `ENABLE_ANALYTICS=true` (balise Google hors production Vercel). Elles sont lues au build.
 
 ## Dépendances
 

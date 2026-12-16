@@ -4,12 +4,12 @@
  * URL absolue du site, sans `/` final. Sert aux canoniques, hreflang,
  * sitemap, robots.txt, Open Graph et JSON-LD.
  *
- * Domaine de production : clearorigin.be. `SITE_URL` permet de le changer
+ * Domaine de production : www.clearorigin.be (le domaine nu redirige vers www). `SITE_URL` permet de le changer
  * sans toucher au code. Même en local et en preview, on pointe vers la
  * production : une preview ne doit jamais se déclarer canonique.
  */
 export const SITE_URL = (
-	process.env.SITE_URL?.trim() || 'https://clearorigin.be'
+	process.env.SITE_URL?.trim() || 'https://www.clearorigin.be'
 ).replace(/\/+$/, '');
 
 /** Conteneur Google Tag Manager de BFConsult (GA4 se configure dans GTM). */
