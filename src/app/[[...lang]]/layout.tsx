@@ -34,6 +34,8 @@ export function generateStaticParams() {
 		{ lang: ['en', 'demo'] },
 		{ lang: ['es', 'demo'] },
 		{ lang: ['pt', 'demo'] },
+		{ lang: ['confidentialite'] },
+		{ lang: ['mentions-legales'] },
 	];
 }
 
