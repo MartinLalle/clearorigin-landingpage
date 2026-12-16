@@ -1,7 +1,14 @@
 import './site-footer.css';
-import { CHROME, type LangCode } from '@/lib/i18n';
+import { CHROME, CONSENT, type LangCode } from '@/lib/i18n';
+import CookieSettingsLink from '@/components/analytics/CookieSettingsLink';
 
-export default function SiteFooter({ lang }: { lang: LangCode }) {
+export default function SiteFooter({
+	lang,
+	showCookieSettings = false,
+}: {
+	lang: LangCode;
+	showCookieSettings?: boolean;
+}) {
 	const chrome = CHROME[lang] ?? CHROME.fr;
 	const currentYear = new Date().getFullYear();
 
@@ -20,6 +27,12 @@ export default function SiteFooter({ lang }: { lang: LangCode }) {
 				</p>
 				<p className="site-footer__legal">
 					© {currentYear} — {chrome.legal}
+					{showCookieSettings && (
+						<>
+							{' · '}
+							<CookieSettingsLink label={(CONSENT[lang] ?? CONSENT.fr).link} />
+						</>
+					)}
 				</p>
 			</div>
 		</footer>

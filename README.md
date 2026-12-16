@@ -73,6 +73,17 @@ Le script lit le token du login CLI (`~/.storyblok/credentials.json`) ou `STORYB
 
 Les screenshots de l'app vont dans `src/content/screenshots/` (versionné) ; le contenu les référence par `__ASSET__:<nom>.png`, résolus à l'upload.
 
+## Référencement (SEO / GEO) et mesure d'audience
+
+- Domaine de production : `https://clearorigin.be` (`src/lib/site.ts`, modifiable par la variable `SITE_URL`). Toutes les URLs absolues en dérivent.
+- `/robots.txt` (`src/app/robots.ts`) : tout est ouvert aux robots, IA comprises, sauf `/api/`.
+- `/sitemap.xml` (`src/app/sitemap.ts`) : les 4 pages de langue avec leurs hreflang. `/demo/` n'y est pas (noindex). C'est l'URL à soumettre dans Google Search Console.
+- Chaque page de langue a sa canonique, ses hreflang, Open Graph et Twitter Card (image `public/og/clearorigin-og.jpg`, 1200×630).
+- JSON-LD (`src/lib/seo.ts`) : organisation, site, logiciel et FAQ, construits depuis le contenu de la page. Tester avec le [Rich Results Test](https://search.google.com/test/rich-results).
+- `/llms.txt` (`src/app/llms.txt/route.ts`) : résumé Markdown pour les assistants IA, généré depuis le contenu anglais.
+- Balise Google du conteneur `GTM-K3DBKQVL` (`src/components/analytics/GoogleTag.tsx`, snippet fourni par Google, en tête du `<head>`) : chargée seulement quand `VERCEL_ENV=production` (ou `ENABLE_ANALYTICS=true`).
+- Consentement : Google Consent Mode v2. Tout est refusé par défaut ; le bandeau (`CookieConsent.tsx`) accorde `analytics_storage` si le visiteur accepte. Le choix est gardé dans `localStorage` et se modifie via « Cookies » dans le pied de page.
+
 ## Déploiement
 
 La page est en **rendu dynamique** (`export const dynamic = 'force-dynamic'` dans `page.tsx`) : chaque requête relit Storyblok. Une publication est donc visible **au rechargement suivant**, sans redéploiement, sans purge à déclencher, et sans délai.

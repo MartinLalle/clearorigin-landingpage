@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { StoryblokStory } from '@storyblok/react/rsc';
 import { getLandingStory } from '@/lib/getLandingStory';
 import { notFound } from 'next/navigation';
-import { parseLandingPath, resolveLang } from '@/lib/i18n';
+import { LANGS, pagePath, parseLandingPath, resolveLang } from '@/lib/i18n';
+import { buildLandingJsonLd, serializeJsonLd } from '@/lib/seo';
+import { OG_IMAGE } from '@/lib/site';
 import ImporterDemo from '@/components/importer-demo/ImporterDemo';
 import { getSimMeta } from '@/content/importer-demo/strings';
 
@@ -18,6 +20,13 @@ import { getSimMeta } from '@/content/importer-demo/strings';
 export const dynamic = 'force-dynamic';
 
 type PageProps = { params: Promise<{ lang?: string[] }> };
+
+const OG_LOCALES = {
+	fr: 'fr_BE',
+	en: 'en_GB',
+	es: 'es_ES',
+	pt: 'pt_PT',
+} as const;
 
 export async function generateMetadata({
 	params,
@@ -43,19 +52,40 @@ export async function generateMetadata({
 			? 'ClearOrigin — Traçabilité & conformité EUDR'
 			: 'ClearOrigin — EUDR traceability & compliance';
 
+	const title = content.seo_title || fallbackTitle;
+	const description = content.seo_description || '';
+
 	return {
-		title: content.seo_title || fallbackTitle,
-		description: content.seo_description || '',
+		title,
+		description,
+		applicationName: 'ClearOrigin',
 		icons: { icon: '/images/logo_wout_title_forest.png' },
 		alternates: {
+			canonical: pagePath(lang),
 			languages: {
-				fr: '/',
-				en: '/en/',
-				es: '/es/',
-				pt: '/pt/',
+				...Object.fromEntries(LANGS.map((l) => [l.code, l.path])),
 				'x-default': '/',
 			},
 		},
+		openGraph: {
+			type: 'website',
+			siteName: 'ClearOrigin',
+			url: pagePath(lang),
+			title,
+			description,
+			locale: OG_LOCALES[lang],
+			alternateLocale: LANGS.filter((l) => l.code !== lang).map(
+				(l) => OG_LOCALES[l.code],
+			),
+			images: [{ ...OG_IMAGE, alt: title }],
+		},
+		twitter: {
+			card: 'summary_large_image',
+			title,
+			description,
+			images: [OG_IMAGE.url],
+		},
+		robots: { index: true, follow: true },
 	};
 }
 
@@ -67,5 +97,15 @@ export default async function Page({ params }: PageProps) {
 	if (route.page === 'demo') return <ImporterDemo lang={lang} />;
 	const story = await getLandingStory(lang);
 
-	return <StoryblokStory story={story} />;
+	return (
+		<>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: serializeJsonLd(buildLandingJsonLd(lang, story.content)),
+				}}
+			/>
+			<StoryblokStory story={story} />
+		</>
+	);
 }

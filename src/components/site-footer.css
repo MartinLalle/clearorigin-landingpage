@@ -31,3 +31,18 @@
 	font-size: 0.85rem;
 	color: rgba(255, 255, 255, 0.5);
 }
+
+.site-footer__cookies {
+	font: inherit;
+	font-size: 0.85rem;
+	color: rgba(255, 255, 255, 0.5);
+	background: none;
+	border: 0;
+	padding: 0;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.site-footer__cookies:hover {
+	color: var(--on-dark-muted);
+}
