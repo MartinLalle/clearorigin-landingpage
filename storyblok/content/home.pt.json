@@ -5,7 +5,7 @@
 	"body": [
 		{
 			"component": "hero",
-			"badge": "Regulamento (UE) 2023/1115 — em vigor desde 30 de dez. de 2025",
+			"badge": "Regulamento (UE) 2023/1115 — aplicável a partir de 31 de dez. de 2026",
 			"headline": "Comprove sua conformidade EUDR, da parcela ao importador",
 			"subheadline": "A ClearOrigin centraliza geolocalização de parcelas, documentos de legalidade e análise de desmatamento por satélite — para que cada lote de madeira, café, cacau ou borracha entre na Europa com uma devida diligência completa.",
 			"cta_label": "Solicitar uma demo",
@@ -19,7 +19,7 @@
 			"component": "benefits",
 			"eyebrow": "Por quê",
 			"title": "A devida diligência não deveria ser um trabalho em tempo integral",
-			"intro": "Desde 30 de dezembro de 2025, cada lote importado na UE precisa comprovar que não vem de terra desmatada. Sem uma ferramenta dedicada, são planilhas, digitalizações perdidas e semanas de atraso a cada embarque.",
+			"intro": "A partir de 31 de dezembro de 2026, cada lote importado na UE precisará comprovar que não vem de terra desmatada. Sem uma ferramenta dedicada, são planilhas, digitalizações perdidas e semanas de atraso a cada embarque.",
 			"items": [
 				{
 					"component": "benefit_item",
