@@ -31,10 +31,6 @@ export default function SiteFooter({
 					<a href={LEGAL_PATHS.legal} hrefLang="fr">
 						{chrome.legalLink}
 					</a>
-					{' · '}
-					<a href={LEGAL_PATHS.privacy} hrefLang="fr">
-						{chrome.privacyLink}
-					</a>
 					{showCookieSettings && (
 						<>
 							{' · '}

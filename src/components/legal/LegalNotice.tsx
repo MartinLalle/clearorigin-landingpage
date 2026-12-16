@@ -1,5 +1,4 @@
 import { PUBLISHER } from './Publisher';
-import { LEGAL_PATHS } from '@/lib/i18n';
 import './legal.css';
 
 export default function LegalNotice() {
@@ -52,12 +51,6 @@ export default function LegalNotice() {
 					(EUDR), sont fournies à titre indicatif et ne constituent pas un avis
 					juridique. Malgré le soin apporté à leur mise à jour, {PUBLISHER.name}{' '}
 					ne peut garantir leur exhaustivité.
-				</p>
-
-				<h2>Données personnelles</h2>
-				<p>
-					Voir notre{' '}
-					<a href={LEGAL_PATHS.privacy}>politique de confidentialité</a>.
 				</p>
 
 				<h2>Droit applicable</h2>

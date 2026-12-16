@@ -7,7 +7,6 @@ import { buildLandingJsonLd, serializeJsonLd } from '@/lib/seo';
 import { OG_IMAGE } from '@/lib/site';
 import ImporterDemo from '@/components/importer-demo/ImporterDemo';
 import { getSimMeta } from '@/content/importer-demo/strings';
-import PrivacyPolicy from '@/components/legal/PrivacyPolicy';
 import LegalNotice from '@/components/legal/LegalNotice';
 
 type PageProps = { params: Promise<{ lang?: string[] }> };
@@ -36,15 +35,11 @@ export async function generateMetadata({
 		};
 	}
 
-	const legalPage = parseLandingPath(segments)?.page;
-	if (legalPage === 'privacy' || legalPage === 'legal') {
+	if (parseLandingPath(segments)?.page === 'legal') {
 		return {
-			title:
-				legalPage === 'privacy'
-					? 'Politique de confidentialité — ClearOrigin'
-					: 'Mentions légales — ClearOrigin',
+			title: 'Mentions légales — ClearOrigin',
 			icons: { icon: '/images/logo_wout_title_forest.png' },
-			alternates: { canonical: pagePath('fr', legalPage) },
+			alternates: { canonical: pagePath('fr', 'legal') },
 		};
 	}
 
@@ -97,7 +92,6 @@ export default async function Page({ params }: PageProps) {
 	if (!route) notFound();
 	const { lang } = route;
 	if (route.page === 'demo') return <ImporterDemo lang={lang} />;
-	if (route.page === 'privacy') return <PrivacyPolicy />;
 	if (route.page === 'legal') return <LegalNotice />;
 	const content = getLandingContent(lang);
 
