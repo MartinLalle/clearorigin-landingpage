@@ -18,7 +18,7 @@
 			"component": "benefits",
 			"eyebrow": "Pourquoi",
 			"title": "La diligence raisonnée ne devrait pas être un métier à plein temps",
-			"intro": "A partir du 31 décembre 2026, chaque lot importé dans l'UE doit prouver qu'il ne provient pas d'une terre déboisée. Sans outil dédié, ce sont des tableurs, des scans perdus et des semaines de retard à chaque expédition.",
+			"intro": "Chaque lot importé dans l'UE doit désormais prouver qu'il ne provient pas d'une terre déboisée. Sans outil dédié, ce sont des tableurs, des scans perdus et des semaines de retard à chaque expédition.",
 			"items": [
 				{
 					"component": "benefit_item",
