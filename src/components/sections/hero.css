@@ -27,30 +27,6 @@
 	align-items: center;
 }
 
-.hero__badge {
-	font-size: 0.85rem;
-	font-weight: 600;
-	color: var(--sprout);
-	background: rgba(163, 207, 78, 0.1);
-	border: 1px solid rgba(163, 207, 78, 0.32);
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	padding: 6px 14px 6px 10px;
-	border-radius: 999px;
-	margin-bottom: 26px;
-}
-
-.hero__badge::before {
-	content: '';
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: var(--sprout);
-	box-shadow: 0 0 0 3px rgba(163, 207, 78, 0.25);
-	flex-shrink: 0;
-}
-
 .hero__headline {
 	font-size: clamp(2.5rem, 5.4vw, 4.1rem);
 	font-weight: 650;

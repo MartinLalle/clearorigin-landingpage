@@ -5,7 +5,6 @@ import ArrowIcon from '@/components/ArrowIcon';
 import './hero.css';
 
 type HeroBlok = Blok<{
-	badge?: string;
 	headline?: string;
 	subheadline?: string;
 	cta_label?: string;
@@ -24,7 +23,6 @@ export default function Hero({ blok }: { blok: HeroBlok }) {
 
 			<div className="container hero__inner">
 				<div className="hero__copy">
-					{blok.badge && <p className="hero__badge">{blok.badge}</p>}
 					<h1 className="hero__headline">{blok.headline}</h1>
 					<p className="hero__sub">{blok.subheadline}</p>
 					<div className="hero__actions">

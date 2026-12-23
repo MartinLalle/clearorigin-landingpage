@@ -5,7 +5,6 @@
 	"body": [
 		{
 			"component": "hero",
-			"badge": "Reglamento (UE) 2023/1115 — aplicable a partir del 31 dic. 2026",
 			"headline": "Demuestre su cumplimiento EUDR, de la parcela al importador",
 			"subheadline": "ClearOrigin centraliza la geolocalización de parcelas, los documentos de legalidad y el análisis de deforestación por satélite — para que cada lote de madera, café, cacao o caucho entre en Europa con una diligencia debida completa.",
 			"cta_label": "Solicitar una demo",
@@ -19,7 +18,7 @@
 			"component": "benefits",
 			"eyebrow": "Por qué",
 			"title": "La diligencia debida no debería ser un trabajo a tiempo completo",
-			"intro": "A partir del 31 de diciembre de 2026, cada lote importado en la UE debe demostrar que no procede de tierras deforestadas. Sin una herramienta dedicada, eso significa hojas de cálculo, escaneos perdidos y semanas de retraso en cada envío.",
+			"intro": "Cada lote importado en la UE debe demostrar ahora que no procede de tierras deforestadas. Sin una herramienta dedicada, eso significa hojas de cálculo, escaneos perdidos y semanas de retraso en cada envío.",
 			"items": [
 				{
 					"component": "benefit_item",
